@@ -11,6 +11,7 @@ inventory + decision log.
 
 - [x] Inventory of all video skills, code, and projects
 - [x] Pick the pipeline spine: **Odysseus** (see Decision log below)
+- [x] Draft stage map: [`PIPELINE.md`](PIPELINE.md)
 - [ ] Build the pipeline
 
 ## Machine ground truth
@@ -150,5 +151,5 @@ not the director.
 
 ## Next steps
 
-1. Design stages around the Odysseus spine (what runs, what is a plug-in, what is dropped).
-2. Build stage by stage, each ending in something visible.
+1. ~~Design stages around the Odysseus spine~~ — done: [`PIPELINE.md`](PIPELINE.md).
+2. Build stage by stage (B1–B5 in `PIPELINE.md`), each ending in something visible.
