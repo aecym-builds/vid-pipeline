@@ -10,7 +10,7 @@ inventory + decision log.
 ## Status
 
 - [x] Inventory of all video skills, code, and projects
-- [ ] Pick the pipeline spine (see Decision needed below)
+- [x] Pick the pipeline spine: **Odysseus** (see Decision log below)
 - [ ] Build the pipeline
 
 ## Machine ground truth
@@ -22,11 +22,29 @@ Works:
 - Odysseus `doctor.mjs` passes for the no-browser `kit.js` renderer
   (`@napi-rs/canvas`): MP4 works for 2D `kit.js` films, not for WebGL
   `film.mjs` pages
+- Chromium **is** installed (correction, 2026-12-12): `chromium-beta` from
+  the x11/tur Termux repos. The binary is `headless_shell` at
+  `$PREFIX/opt/chromium-beta/headless_shell` — it is just not named
+  `chromium`/`chrome` in PATH, so `which chromium` finds nothing. Version
+  prints `Chromium 160.0.8195.7`. Proven by motion-film's render
+  (1920×1080, exit 0) via `MF_CHROMIUM` → `executablePath`, and by the
+  HyperFrames render test below.
+- HyperFrames CLI 0.10.37 installed globally (`npm install -g
+  hyperframes@0.10.37`, 74 packages). On Termux its `/usr/bin/env` shebang
+  was patched to `$PREFIX/bin/node`, after which plain
+  `hyperframes --version` prints `0.10.37`. Point it at the browser above
+  with `HYPERFRAMES_BROWSER_PATH=$PREFIX/opt/chromium-beta/headless_shell`
+  (its own env → `executablePath` mechanism, same pattern as motion-film's
+  `MF_CHROMIUM` patch). `hyperframes doctor --json` then reports Chrome
+  `"ok": true`, detail `env: …/opt/chromium-beta/headless_shell`.
+- HyperFrames smallest render test passed (2026-12-12, blank example,
+  draft, 15 fps, `--end 1`, 1 worker): `Browser: env`, `Render complete`,
+  `9.8 KB · 1.0s video · rendered in 10.4s`, `screenshot capture · software
+  gpu`; ffprobe confirms 1920×1080, 15 frames, 1.000000 s.
 
 Not available / not running at audit time:
 
-- Chrome / Chromium (blocks browser-rendered pipelines)
-- `hyperframes`, `pulupulu`, `earshot`, `yt-dlp` binaries in PATH
+- `pulupulu`, `earshot`, `yt-dlp` binaries in PATH
 - Concat client script + token (missing)
 - Sound Studio TTS server on port 3900 (not responding; start script exists)
 - `real-sfx` library paths (config empty)
@@ -61,7 +79,7 @@ Skills live in `~/.antigem/skills/` (some are symlinks to
 
 | Skill | What it does |
 |---|---|
-| hyperframes | Paused-timeline HTML rendered frame-exact to video. CLI runs via `node …/hyperframes/scripts/plugin-cli.mjs`. |
+| hyperframes | Paused-timeline HTML rendered frame-exact to video. CLI 0.10.37 installed globally; set `HYPERFRAMES_BROWSER_PATH` to the `headless_shell` binary above (see Machine ground truth). |
 | hyperframes-cli | `init / check / snapshot / render / timeline` commands and recovery. |
 | hyperframes-registry | ~450 ready blocks/components (transitions, captions, charts, grain). Search offline, install needs network. |
 | media-use | Get/make media (footage, voice, music, LUTs/grades) — HeyGen or free local tools. |
@@ -109,18 +127,28 @@ directing (odysseus / cinecode / motion-film), rendering
 its own TTS).
 
 Building the pipeline is mostly choosing one spine and demoting the
-rest to plug-ins, constrained by what runs on Android without a browser.
+rest to plug-ins.
 
-## Decision needed: pipeline spine
+## Decision log
 
-1. **Odysseus spine (recommended in audit)** — proven on this phone,
-   other skills as stage plug-ins.
-2. **Lean custom pipeline** — build only what is needed, skip big kits.
-3. **HyperFrames spine** — install Chromium first (~20–40 min setup),
-   then build on HyperFrames.
+### 2026-12-12 — Spine: Odysseus (option 1)
+
+- **Pattern picker: aseem-edit** — picks the editing pattern/genre for a
+  reel from the prompt or script.
+- **Director: Odysseus** — runs the whole road (idea → … → publish →
+  measure) as the spine; stage agents, brain, and gates come from here.
+- **Renderers (plug-ins, chosen per job):**
+  - **HyperFrames** — HTML timeline renders (now proven here, see above).
+  - **motion-film** — voice-led films via `MF_CHROMIUM` → `executablePath`.
+  - **video-edit** — talking-head / footage edits locked to spoken words.
+- Chromium correction recorded above: `chromium-beta` `headless_shell` was
+  installed all along, just not named `chromium`/`chrome` in PATH.
+
+Rejected for now: lean custom pipeline (option 2) and HyperFrames-as-spine
+(option 3). HyperFrames stays a renderer plug-in under the Odysseus spine,
+not the director.
 
 ## Next steps
 
-1. Pick spine: reply `1`, `2`, or `3`.
-2. Design stages around the spine (what runs, what is a plug-in, what is dropped).
-3. Build stage by stage, each ending in something visible.
+1. Design stages around the Odysseus spine (what runs, what is a plug-in, what is dropped).
+2. Build stage by stage, each ending in something visible.
