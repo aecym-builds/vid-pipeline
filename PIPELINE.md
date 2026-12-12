@@ -82,3 +82,45 @@ Each step ends with something visible. Times are agent work time.
    spots, caption style locked.
 5. **B5 — Publish loop** (~15 min): screen/publish/measure/archive
    templates filled for the test video.
+
+## Skill files
+
+Skill files live on the maker machine under `~/.antigem/skills/`
+(symlinks noted in `README.md`); they are not copied into this repo.
+Upstream links below were verified from each skill's own
+`README.md`/`SKILL.md` on 2026-12-12 — `local only` means no upstream
+repo is recorded in the skill's own files.
+
+Pipeline skills:
+
+| Skill | Role here | `SKILL.md` on this machine | Upstream |
+|---|---|---|---|
+| aseem-edit | Pattern picker (stage 0) | `~/.antigem/skills/aseem-edit/SKILL.md` | local only (maker's own) |
+| odysseus | Director spine | `~/.antigem/skills/odysseus/SKILL.md` | local only |
+| hyperframes | Renderer plug-in | `~/.antigem/skills/hyperframes/SKILL.md` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) |
+| hyperframes-cli | Renderer CLI | `~/.antigem/skills/hyperframes-cli/SKILL.md` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) |
+| hyperframes-registry | Blocks/components | `~/.antigem/skills/hyperframes-registry/SKILL.md` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) |
+| media-use | Media get/make | `~/.antigem/skills/media-use/SKILL.md` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) |
+| figma | Figma → HyperFrames | `~/.antigem/skills/figma/SKILL.md` | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) |
+| motion-film | Renderer plug-in | `~/.antigem/skills/motion-film/SKILL.md` | [tonyprots/motion-film-skill](https://github.com/tonyprots/motion-film-skill) |
+| video-edit | Renderer/editor plug-in | `~/.antigem/skills/video-edit/SKILL.md` | [YildizDikme/claude-video-edit](https://github.com/YildizDikme/claude-video-edit) |
+| sound-studio | Voice house (own code) | `~/projects/sound-studio/README.md` | local only (maker's own) |
+
+Deferred / on-demand skills:
+
+| Skill | `SKILL.md` on this machine | Upstream |
+|---|---|---|
+| cinecode | `~/.antigem/skills/cinecode/SKILL.md` | [sarpstar/cinecode](https://github.com/sarpstar/cinecode) |
+| toonshorts | `~/.antigem/skills/toonshorts/SKILL.md` | [sannatkrdev-art/toonshorts-skill](https://github.com/sannatkrdev-art/toonshorts-skill) |
+| pulupulu-motion | `~/.antigem/skills/pulupulu-motion/SKILL.md` | [Alucard0x1/pulupulu-motion](https://github.com/Alucard0x1/pulupulu-motion) |
+| brag | `~/.antigem/skills/brag/SKILL.md` | local only |
+| concat | `~/.antigem/skills/concat/SKILL.md` | local only |
+| video-use | `~/.antigem/skills/video-use/SKILL.md` | [browser-use/video-use](https://github.com/browser-use/video-use) |
+| herk-edit-kit | `~/workspace/claude-video-editor-skills/herk-edit-kit/.claude/skills/` | local only |
+| effects | `~/.antigem/skills/effects/SKILL.md` | [Vibha-Ramprakash/claude-video-effects](https://github.com/Vibha-Ramprakash/claude-video-effects) |
+| watch | `~/.antigem/skills/watch/SKILL.md` | [taoufik123-collab/claude-watch](https://github.com/taoufik123-collab/claude-watch) |
+| codixel | `~/.antigem/skills/codixel/SKILL.md` | [mankidev/codixel](https://github.com/mankidev/codixel) |
+| earshot | `~/.antigem/skills/earshot/SKILL.md` | [Leonxlnx/earshot](https://github.com/Leonxlnx/earshot) |
+| real-sfx | `~/.antigem/skills/real-sfx/SKILL.md` | local only |
+| real-sound | `~/.antigem/skills/real-sound/SKILL.md` | local only |
+| openverse-sfx | `~/.antigem/skills/openverse-sfx/SKILL.md` | local only |
